@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { FaPalette, FaCheck } from 'react-icons/fa';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 
 const themes = [
   { id: 'indigo', name: 'Indigo Nebula', primary: '#818cf8', accent: '#22d3ee' },
-  { id: 'emerald', name: 'Emerald Matrix', primary: '#10b981', accent: '#6ee7b7' },
-  { id: 'gold', name: 'Sunset Gold', primary: '#f59e0b', accent: '#ec4899' },
+  { id: 'emerald', name: 'Emerald Matrix', primary: '#10b981', accent: '#34d399' },
+  { id: 'gold', name: 'Sunset Gold', primary: '#f59e0b', accent: '#fb7185' },
   { id: 'crimson', name: 'Crimson Eclipse', primary: '#f43f5e', accent: '#fb7185' },
   { id: 'vaporwave', name: 'Vaporwave', primary: '#d946ef', accent: '#06b6d4' },
 ];
@@ -16,7 +16,6 @@ const ThemeSelector = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -31,32 +30,31 @@ const ThemeSelector = () => {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <motion.button
-        whileHover={{ scale: 1.05, y: -1 }}
-        whileTap={{ scale: 0.95 }}
+      <Motion.button
+        whileTap={{ scale: 0.96 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/60 border border-white/10 hover:border-primary/40 text-slate-300 hover:text-white transition-all text-xs font-semibold backdrop-blur-md cursor-pointer"
+        className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-primary/40 text-slate-300 hover:text-white transition-all text-xs font-medium backdrop-blur-md cursor-pointer"
         aria-label="Select Theme"
+        title={`Theme: ${currentThemeObj.name}`}
       >
-        <FaPalette className="text-primary animate-pulse-subtle" />
-        <span className="hidden sm:inline">{currentThemeObj.name}</span>
-        <div className="flex gap-1 items-center ml-1">
-          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: currentThemeObj.primary }} />
-          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: currentThemeObj.accent }} />
+        <FaPalette className="text-primary" size={12} />
+        <div className="flex items-center">
+          <span className="w-2.5 h-2.5 rounded-full border border-black/30" style={{ backgroundColor: currentThemeObj.primary }} />
+          <span className="w-2.5 h-2.5 rounded-full border border-black/30 -ml-1" style={{ backgroundColor: currentThemeObj.accent }} />
         </div>
-      </motion.button>
+      </Motion.button>
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+          <Motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 mt-2.5 w-52 rounded-2xl bg-[#0a0a0a]/90 border border-white/8 p-2 shadow-2xl backdrop-blur-2xl z-50 flex flex-col gap-1"
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute right-0 mt-2.5 w-52 rounded-2xl bg-[#090d16]/95 border border-white/12 p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl z-50 flex flex-col gap-0.5"
           >
-            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold px-3 py-1.5 border-b border-white/5 mb-1">
-              Select Color Palette
+            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold px-3 py-1.5 border-b border-white/[0.06] mb-1">
+              Color Theme
             </div>
             {themes.map((t) => (
               <button
@@ -65,30 +63,25 @@ const ThemeSelector = () => {
                   setTheme(t.id);
                   setIsOpen(false);
                 }}
-                className={`flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-xl text-left text-xs font-medium transition-colors cursor-pointer ${
                   theme === t.id
-                    ? 'bg-primary/10 text-white'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                    ? 'bg-primary/15 text-white'
+                    : 'text-slate-400 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <div className="flex gap-0.5">
-                    <span className="w-3 h-3 rounded-full border border-black/30 shadow-sm" style={{ backgroundColor: t.primary }} />
-                    <span className="w-3 h-3 rounded-full border border-black/30 shadow-sm -ml-1" style={{ backgroundColor: t.accent }} />
+                <div className="flex items-center gap-2.5">
+                  <div className="flex">
+                    <span className="w-3 h-3 rounded-full border border-black/40" style={{ backgroundColor: t.primary }} />
+                    <span className="w-3 h-3 rounded-full border border-black/40 -ml-1" style={{ backgroundColor: t.accent }} />
                   </div>
                   <span>{t.name}</span>
                 </div>
                 {theme === t.id && (
-                  <motion.div
-                    layoutId="activeThemeCheck"
-                    transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                  >
-                    <FaCheck className="text-primary text-[10px]" />
-                  </motion.div>
+                  <FaCheck className="text-primary text-[10px]" />
                 )}
               </button>
             ))}
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </div>

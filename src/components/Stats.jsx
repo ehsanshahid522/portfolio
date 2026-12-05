@@ -1,37 +1,44 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const statsData = [
-  { value: '4+', label: 'Major Projects', sub: 'Production Ready Solutions' },
-  { value: '20+', label: 'Technologies', sub: 'MERN, Mobile, AI & Tools' },
-  { value: '500+', label: 'Git Commits', sub: 'Continuous Code Activity' },
-  { value: '100%', label: 'Responsive Design', sub: 'Desktop & Mobile Optimized' },
+  { value: '04+', label: 'Production Systems', sub: 'Web, Mobile & AI Platforms' },
+  { value: '20+', label: 'Core Technologies', sub: 'MERN, FastAPI & PyTorch' },
+  { value: '500+', label: 'Git Commits', sub: 'Consistent Shipping Velocity' },
+  { value: '<500ms', label: 'Inference Latency', sub: 'Optimized API Pipelines' },
 ];
 
 const Stats = () => {
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-        {statsData.map((stat, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08, duration: 0.5 }}
-            whileHover={{ y: -6, scale: 1.02 }}
-            className="card stat-card p-5 sm:p-7 text-center cursor-default group relative overflow-hidden"
-          >
-            {/* Glowing Top Line */}
-            <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-80 group-hover:opacity-100 group-hover:scale-x-110 transition-all duration-300" />
-            <div className="text-3xl sm:text-4xl font-extrabold text-primary mb-1 transition-all duration-300 group-hover:scale-105">
-              {stat.value}
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <Motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.45 }}
+        className="rounded-2xl border border-white/[0.08] bg-white/[0.015] backdrop-blur-xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+      >
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+          {statsData.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={`p-5 sm:p-7 transition-colors hover:bg-white/[0.025] group ${
+                idx % 2 === 1 ? 'border-l border-white/[0.08] lg:border-l-0' : ''
+              }`}
+            >
+              <div className="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-tight group-hover:text-primary transition-colors">
+                {stat.value}
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-slate-200 mt-1">
+                {stat.label}
+              </div>
+              <div className="text-[11px] text-slate-400 mt-0.5">
+                {stat.sub}
+              </div>
             </div>
-            <div className="text-sm font-bold text-white mb-0.5">{stat.label}</div>
-            <div className="text-[11px] text-slate-400">{stat.sub}</div>
-          </motion.div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </Motion.div>
     </section>
   );
 };

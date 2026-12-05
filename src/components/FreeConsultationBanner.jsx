@@ -1,51 +1,67 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaWhatsapp, FaArrowRight, FaEnvelope } from 'react-icons/fa';
+import { motion as Motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { FaWhatsapp, FaEnvelope, FaCalendarAlt } from 'react-icons/fa';
+import SpotlightCard from './common/SpotlightCard';
 
 const FreeConsultationBanner = () => {
   return (
-    <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center">
+      <Motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="card p-8 sm:p-12 space-y-6 relative overflow-hidden bg-gradient-to-b from-slate-900/95 via-slate-950/95 to-slate-950/90 border border-primary/40 shadow-2xl rounded-3xl"
+        transition={{ duration: 0.5 }}
       >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>Free Project Consultation & Strategy Call</span>
-        </div>
+        <SpotlightCard
+          spotlightColor="rgba(var(--primary-rgb), 0.2)"
+          className="p-8 sm:p-14 space-y-6 relative overflow-hidden border border-primary/30 rounded-3xl"
+        >
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-primary/20 blur-[90px] rounded-full" />
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-          Have a Project in Mind? <br />
-          <span className="gradient-text">Let's Build It. 🚀</span>
-        </h2>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-mono font-semibold uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+            <span>Free Architecture & Strategy Call</span>
+          </div>
 
-        <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Tell me about your idea, and let's discuss how we can turn it into a real, fast, and scalable product.
-        </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-2xl mx-auto">
+            Ready to Ship Your Next{' '}
+            <span className="gradient-text">Digital Product?</span>
+          </h2>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-          <a
-            href="https://wa.me/923457124397?text=Hi%20Ehsan,%20I'd%20like%20to%20discuss%20my%20project%20idea."
-            target="_blank"
-            rel="noreferrer"
-            className="btn-primary text-sm sm:text-base px-8 py-3.5 flex items-center gap-2 group shadow-xl bg-emerald-500 border-emerald-500 text-slate-950 hover:bg-emerald-400 font-bold"
-          >
-            <FaWhatsapp size={18} className="group-hover:scale-110 transition-transform" />
-            <span>💬 WhatsApp Me</span>
-          </a>
+          <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+            Share your requirements and let&apos;s map out the architecture, timeline, and delivery plan within 24 hours.
+          </p>
 
-          <a
-            href="mailto:ehsanshahid522@gmail.com?subject=Project%20Inquiry"
-            className="btn-outline text-sm sm:text-base px-7 py-3.5 flex items-center gap-2"
-          >
-            <FaEnvelope size={15} className="text-primary" />
-            <span>📧 Send an Email</span>
-          </a>
-        </div>
-      </motion.div>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href="https://wa.me/923457124397?text=Hi%20Ehsan,%20I'd%20like%20to%20discuss%20my%20project%20idea."
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary text-xs sm:text-sm px-6 py-3.5"
+            >
+              <FaWhatsapp size={16} />
+              <span>Chat on WhatsApp</span>
+            </a>
+
+            <Link
+              to="/book-meeting"
+              className="btn-outline text-xs sm:text-sm px-6 py-3.5"
+            >
+              <FaCalendarAlt size={13} className="text-primary" />
+              <span>Book a Call</span>
+            </Link>
+
+            <a
+              href="mailto:ehsanshahid522@gmail.com?subject=Project%20Inquiry"
+              className="btn-outline text-xs sm:text-sm px-6 py-3.5"
+            >
+              <FaEnvelope size={13} className="text-primary" />
+              <span>Send Email</span>
+            </a>
+          </div>
+        </SpotlightCard>
+      </Motion.div>
     </section>
   );
 };

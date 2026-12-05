@@ -22,25 +22,25 @@ const Projects = () => {
   const filteredProjects = projects.filter(filterMapping[selectedCategory] || (() => true));
 
   return (
-    <PageShell>
+    <PageShell title="Projects & Case Studies">
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-12">
         <SectionHeader
-          tag="Proven Track Record"
+          tag="Selected Work"
           title={<>Projects & <span className="gradient-text">Case Studies</span></>}
-          subtitle="Real-world full stack web applications, mobile software, and AI deep learning models. Each project card highlights the business problem, solution, and key engineering metrics."
+          subtitle="Production full-stack web applications, revenue dashboards, and applied AI systems with detailed architectural breakdowns."
           className="mb-8"
         />
 
-        {/* Category Filters (Point 5) */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                 selectedCategory === cat
-                  ? 'bg-primary border-primary/50 text-white shadow-lg shadow-primary/20 scale-105'
-                  : 'bg-slate-900/60 border-white/8 text-slate-400 hover:border-white/20 hover:text-white'
+                  ? 'bg-primary border-primary/50 text-[#030712] shadow-lg'
+                  : 'bg-white/[0.03] border-white/[0.08] text-slate-400 hover:border-white/20 hover:text-white'
               }`}
             >
               {cat}
@@ -48,8 +48,8 @@ const Projects = () => {
           ))}
         </div>
 
-        {/* Projects Grid using Centralized ProjectCard */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
           {filteredProjects.map((proj) => (
             <ProjectCard
               key={proj.id}
@@ -60,10 +60,8 @@ const Projects = () => {
         </div>
       </section>
 
-      {/* FREE CONSULTATION BANNER */}
       <FreeConsultationBanner />
 
-      {/* CASE STUDY MODAL */}
       {selectedCaseStudy && (
         <ProjectCaseStudyModal
           project={selectedCaseStudy}

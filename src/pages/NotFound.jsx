@@ -1,44 +1,45 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaHome, FaExclamationTriangle, FaCode } from 'react-icons/fa';
+import { FaHome, FaExclamationTriangle } from 'react-icons/fa';
 import PageShell from '../components/PageShell';
+import SpotlightCard from '../components/common/SpotlightCard';
 
 const NotFound = () => {
   return (
-    <PageShell>
+    <PageShell title="404">
       <section className="min-h-[70vh] max-w-3xl mx-auto px-4 sm:px-6 py-20 flex items-center justify-center text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        <Motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="card p-8 sm:p-12 space-y-6 border border-white/10 bg-slate-900/90 backdrop-blur-2xl shadow-2xl rounded-3xl"
+          transition={{ duration: 0.45 }}
+          className="w-full"
         >
-          <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400 mx-auto text-3xl">
-            <FaExclamationTriangle className="animate-bounce" />
-          </div>
+          <SpotlightCard className="p-8 sm:p-12 space-y-6 rounded-3xl">
+            <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400 mx-auto text-2xl">
+              <FaExclamationTriangle />
+            </div>
 
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 uppercase tracking-wider">
-              Error 404
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
-              Page Not Found
-            </h1>
-            <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed pt-1">
-              404 — This page seems to be lost in the codebase. The URL you visited might have been moved, renamed, or deleted.
-            </p>
-          </div>
+            <div className="space-y-2">
+              <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 uppercase tracking-wider inline-block">
+                Error 404
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Page Not Found
+              </h1>
+              <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed pt-1">
+                The route you requested could not be found. It may have been moved or renamed.
+              </p>
+            </div>
 
-          <div className="pt-4 border-t border-white/8 flex justify-center">
-            <Link
-              to="/"
-              className="btn-primary text-sm py-3.5 px-8 flex items-center gap-2 font-bold shadow-xl"
-            >
-              <FaHome size={15} /> Back to Home →
-            </Link>
-          </div>
-        </motion.div>
+            <div className="pt-4 border-t border-white/[0.07] flex justify-center">
+              <Link to="/" className="btn-primary text-xs sm:text-sm py-3 px-7">
+                <FaHome size={13} />
+                <span>Back to Home</span>
+              </Link>
+            </div>
+          </SpotlightCard>
+        </Motion.div>
       </section>
     </PageShell>
   );

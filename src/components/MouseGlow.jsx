@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion as Motion, useMotionValue, useSpring } from 'framer-motion';
 
 const MouseGlow = () => {
   const mouseX = useMotionValue(0);
@@ -22,13 +22,13 @@ const MouseGlow = () => {
   }, [mouseX, mouseY]);
 
   return (
-    <motion.div
+    <Motion.div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden hidden md:block"
       style={{
         mixBlendMode: 'screen',
       }}
     >
-      <motion.div
+      <Motion.div
         className="absolute w-[400px] h-[400px] rounded-full opacity-20 blur-[90px] transition-opacity duration-300"
         style={{
           x: glowX,
@@ -36,7 +36,7 @@ const MouseGlow = () => {
           background: 'radial-gradient(circle, rgba(var(--primary-rgb), 0.3) 0%, rgba(var(--accent-rgb), 0.15) 50%, transparent 100%)',
         }}
       />
-    </motion.div>
+    </Motion.div>
   );
 };
 

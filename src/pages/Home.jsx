@@ -1,21 +1,24 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, lazy, Suspense } from 'react';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  FaArrowRight, FaReact, FaNodeJs, FaPython, FaBrain,
-  FaMobileAlt, FaWhatsapp, FaDownload
+import {
+  FaArrowRight, FaReact, FaNodeJs, FaBrain,
+  FaMobileAlt, FaWhatsapp, FaDownload, FaServer, FaDatabase, FaPalette
 } from 'react-icons/fa';
 import PageShell from '../components/PageShell';
 import SectionHeader from '../components/common/SectionHeader';
 import SocialLinks from '../components/common/SocialLinks';
 import ProjectCard from '../components/common/ProjectCard';
 import ServiceCard from '../components/common/ServiceCard';
+import SpotlightCard from '../components/common/SpotlightCard';
+import HeroShowcase from '../components/HeroShowcase';
+import TechMarquee from '../components/TechMarquee';
 import CurrentlyBuilding from '../components/CurrentlyBuilding';
 import DevelopmentProcess from '../components/DevelopmentProcess';
 import WhyWorkWithMe from '../components/WhyWorkWithMe';
+import EngagementFAQ from '../components/EngagementFAQ';
 import FreeConsultationBanner from '../components/FreeConsultationBanner';
 import ContactForm from '../components/ContactForm';
-import ProjectCaseStudyModal from '../components/ProjectCaseStudyModal';
 import GitHubOverview from '../components/GitHubOverview';
 import Achievements from '../components/Achievements';
 import Certifications from '../components/Certifications';
@@ -25,195 +28,181 @@ import services from '../data/services';
 import projects from '../data/projects';
 import { fadeUp, scaleIn, staggerContainer } from '../lib/motion';
 
-const spotlightCards = [
-  { value: '30+', label: 'Projects Shipped', position: 'top-4 -left-3 sm:left-0' },
-  { value: 'AI & MERN', label: 'Full Stack Focus', position: 'bottom-6 -right-2 sm:right-2' },
-];
+const ProjectCaseStudyModal = lazy(() => import('../components/ProjectCaseStudyModal'));
+
+const skillIconMap = {
+  frontend: <FaPalette className="text-cyan-400" />,
+  backend: <FaServer className="text-emerald-400" />,
+  database: <FaDatabase className="text-indigo-400" />,
+  ai: <FaBrain className="text-pink-400" />,
+};
 
 const Home = () => {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
+  const featuredProjects = projects.filter((p) => p.featured);
 
   return (
     <PageShell>
       {/* 1. HERO SECTION */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 flex flex-col md:flex-row items-center gap-8 md:gap-12 relative">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="flex-1 space-y-5 text-center md:text-left relative z-10"
-        >
-          {/* Status Badge */}
-          <motion.div
-            variants={fadeUp}
-            custom={0.05}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-semibold text-emerald-400 shadow-md backdrop-blur-md"
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-20 sm:pb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Narrative */}
+          <Motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-7 space-y-6 text-center lg:text-left relative z-10"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>🟢 Available for Freelance Projects</span>
-          </motion.div>
+            <Motion.div
+              variants={fadeUp}
+              custom={0.04}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-medium text-slate-300 backdrop-blur-md"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+              </span>
+              <span>Available for Freelance Projects & Full-Stack Roles</span>
+            </Motion.div>
 
-          {/* Greeting & Focused Title */}
-          <motion.div variants={fadeUp} custom={0.12} className="space-y-1.5">
-            <p className="text-lg sm:text-xl font-bold text-primary tracking-wide">
-              👋 Hi, I'm Ehsan Shahid
-            </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Full Stack Developer
-            </h1>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-200">
-              Building Web, Mobile & <span className="gradient-text">AI-Powered Applications</span>
-            </h2>
-          </motion.div>
+            <Motion.div variants={fadeUp} custom={0.1} className="space-y-3">
+              <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-primary font-semibold">
+                Ehsan Shahid · Software Engineer
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.035em] text-white leading-[1.08]">
+                Engineering Scalable{' '}
+                <span className="gradient-text">Web, Mobile & AI</span> Products.
+              </h1>
+            </Motion.div>
 
-          {/* Stack Pills */}
-          <motion.div
-            variants={fadeUp}
-            custom={0.18}
-            className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1"
-          >
-            <span className="px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold flex items-center gap-1.5">
-              <FaReact /> React
-            </span>
-            <span className="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
-              <FaNodeJs /> Node.js
-            </span>
-            <span className="px-3 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold flex items-center gap-1.5">
-              <FaMobileAlt /> React Native
-            </span>
-            <span className="px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold flex items-center gap-1.5">
-              <FaBrain /> AI Integration
-            </span>
-          </motion.div>
+            <Motion.p
+              variants={fadeUp}
+              custom={0.18}
+              className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+            >
+              Full Stack Developer specializing in MERN Stack, React Native, and FastAPI AI systems. I partner with founders and engineering teams to ship fast, resilient, production-grade software.
+            </Motion.p>
 
-          {/* Client Description */}
-          <motion.p
-            variants={fadeUp}
-            custom={0.24}
-            className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto md:mx-0 leading-relaxed"
-          >
-            Full Stack Developer specializing in MERN Stack. I help startups and businesses turn ideas into fast, scalable and user-friendly digital products.
-          </motion.p>
+            {/* Core Stack Pills */}
+            <Motion.div
+              variants={fadeUp}
+              custom={0.22}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2"
+            >
+              <span className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-cyan-300 text-xs font-medium flex items-center gap-1.5">
+                <FaReact /> React & Next.js
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-emerald-300 text-xs font-medium flex items-center gap-1.5">
+                <FaNodeJs /> Node.js & MERN
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-purple-300 text-xs font-medium flex items-center gap-1.5">
+                <FaMobileAlt /> React Native
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-pink-300 text-xs font-medium flex items-center gap-1.5">
+                <FaBrain /> PyTorch & AI APIs
+              </span>
+            </Motion.div>
 
-          {/* 3 Action Buttons */}
-          <motion.div
-            variants={fadeUp}
-            custom={0.28}
-            className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2"
-          >
-            <Link to="/projects" className="btn-primary text-xs sm:text-sm group py-3 px-5 shadow-xl">
-              View Projects
-              <motion.span
-                animate={{ x: [0, 4, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+            {/* Primary Actions */}
+            <Motion.div
+              variants={fadeUp}
+              custom={0.26}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1"
+            >
+              <Link to="/projects" className="btn-primary text-xs sm:text-sm py-3 px-6">
+                <span>Explore Projects</span>
+                <FaArrowRight size={11} />
+              </Link>
+
+              <a
+                href="/Ehsan_Shahid_Software_Engineer_Resume.pdf"
+                download="Ehsan_Shahid_Software_Engineer_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline text-xs sm:text-sm py-3 px-5"
               >
-                <FaArrowRight size={12} />
-              </motion.span>
-            </Link>
+                <FaDownload size={12} className="text-primary" />
+                <span>Download CV</span>
+              </a>
 
-            <a
-              href="/Ehsan_Shahid_Software_Engineer_Resume.pdf"
-              download="Ehsan_Shahid_Software_Engineer_Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline text-xs sm:text-sm py-3 px-5 flex items-center gap-1.5 border-white/20 text-slate-200 font-semibold hover:border-primary"
-            >
-              <FaDownload size={12} className="text-primary" /> Download CV ↓
-            </a>
+              <a
+                href="https://wa.me/923457124397?text=Hi%20Ehsan,%20I'd%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline text-xs sm:text-sm py-3 px-5 border-emerald-500/30 text-emerald-400 hover:border-emerald-400/60"
+              >
+                <FaWhatsapp size={14} />
+                <span>Let&apos;s Talk</span>
+              </a>
+            </Motion.div>
 
-            <a
-              href="https://wa.me/923457124397?text=Hi%20Ehsan,%20I'd%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline text-xs sm:text-sm py-3 px-5 flex items-center gap-2 border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 font-bold"
-            >
-              <FaWhatsapp size={15} /> Let's Work Together
-            </a>
-          </motion.div>
+            <Motion.div variants={fadeUp} custom={0.3} className="pt-1">
+              <SocialLinks className="flex items-center justify-center lg:justify-start gap-3" />
+            </Motion.div>
+          </Motion.div>
 
-          {/* Social Links */}
-          <motion.div variants={fadeUp} custom={0.32}>
-            <SocialLinks />
-          </motion.div>
-        </motion.div>
-
-        {/* Hero Photo Visual */}
-        <motion.div
-          variants={scaleIn}
-          initial="hidden"
-          animate="visible"
-          custom={0.2}
-          className="hero-visual relative flex-shrink-0 order-first md:order-last"
-        >
-          <div className="absolute -top-10 -left-10 text-cyan-400/40 text-3xl hidden lg:block animate-float-slow drop-shadow-[0_0_12px_rgba(34,211,238,0.5)]" style={{ zIndex: 0 }}>
-            <FaReact />
-          </div>
-          <div className="absolute top-8 -right-12 text-emerald-400/40 text-2xl hidden lg:block animate-float-medium drop-shadow-[0_0_12px_rgba(16,185,129,0.5)]" style={{ zIndex: 0 }}>
-            <FaNodeJs />
-          </div>
-          <div className="absolute -bottom-8 left-8 text-yellow-400/40 text-2xl hidden lg:block animate-float-medium drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]" style={{ zIndex: 0 }}>
-            <FaPython />
-          </div>
-          <div className="absolute bottom-10 -right-8 text-pink-400/40 text-3xl hidden lg:block animate-float-slow drop-shadow-[0_0_12px_rgba(236,72,153,0.5)]" style={{ zIndex: 0 }}>
-            <FaBrain />
-          </div>
-
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-            className="hero-ring"
-          />
-
-          <motion.div
-            animate={{ y: [0, -8, 0], rotate: [0, 1, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            className="hero-photo-shell relative z-10 p-3 rounded-[28px] bg-slate-900/60 border border-white/12 shadow-2xl"
+          {/* Right Interactive Profile & Architecture Console */}
+          <Motion.div
+            variants={scaleIn}
+            initial="hidden"
+            animate="visible"
+            custom={0.18}
+            className="lg:col-span-5 order-first lg:order-last"
           >
-            <img
-              src="/ehsan.jpg"
-              alt="Ehsan Shahid - Full Stack Developer"
-              className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-72 md:h-72 object-cover rounded-[22px] border border-white/10 shadow-2xl"
-            />
-          </motion.div>
-
-          {spotlightCards.map((item, index) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, index === 0 ? -8 : 8, 0] }}
-              transition={{
-                opacity: { delay: 0.4 + index * 0.1, duration: 0.4 },
-                scale: { delay: 0.4 + index * 0.1, duration: 0.4 },
-                y: { duration: 6 + index, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className={`floating-panel ${item.position} z-20`}
-            >
-              <span className="text-base font-bold text-white">{item.value}</span>
-              <span className="text-[11px] text-slate-400">{item.label}</span>
-            </motion.div>
-          ))}
-        </motion.div>
+            <HeroShowcase />
+          </Motion.div>
+        </div>
       </section>
 
-      {/* 2. STATS SECTION */}
+      {/* 2. TECH MARQUEE */}
+      <TechMarquee />
+
+      {/* 3. ARCHITECTURAL METRICS BAR */}
       <Stats />
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 3. CURRENTLY BUILDING SPOTLIGHT */}
-      <CurrentlyBuilding />
+      {/* 4. FEATURED PROJECTS SHOWCASE (1 Flagship Horizontal + 2 Grid) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
+        <SectionHeader
+          tag="Selected Work"
+          title="Featured Projects & Case Studies"
+          subtitle="Production web applications, revenue dashboards, and applied AI systems built with end-to-end ownership."
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+          {featuredProjects.map((proj, idx) => (
+            <ProjectCard
+              key={proj.id}
+              project={proj}
+              featuredLayout={idx === 0}
+              onSelectCaseStudy={setSelectedCaseStudy}
+            />
+          ))}
+        </div>
+
+        <div className="text-center pt-10">
+          <Link to="/projects" className="btn-outline text-xs sm:text-sm py-3 px-7">
+            <span>View All Projects & Case Studies</span>
+            <FaArrowRight size={11} />
+          </Link>
+        </div>
+      </section>
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 4. CLIENT SERVICES SECTION (Using Centralized ServiceCard) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      {/* 5. ACTIVE ROADMAP */}
+      <CurrentlyBuilding />
+
+      {/* 6. CLIENT SERVICES SECTION */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
         <SectionHeader
-          tag="Solutions Offered"
-          title="What I Can Build For You"
-          subtitle="Tailored digital development services built to turn your vision into a scalable, high-converting product."
+          tag="Capabilities"
+          title="What I Build For Teams"
+          subtitle="End-to-end engineering services tailored to take your product from concept to high-converting production."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((srv, idx) => (
             <ServiceCard key={srv.id} service={srv} index={idx} isServicePage={false} />
           ))}
@@ -222,128 +211,109 @@ const Home = () => {
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 5. FEATURED PROJECTS SHOWCASE (Using Centralized ProjectCard) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <SectionHeader
-          tag="Proven Track Record"
-          title="Featured Projects & Case Studies"
-          subtitle="Real-world applications with visual feature badges and detailed engineering case studies."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.filter(p => p.featured).map((proj) => (
-            <ProjectCard
-              key={proj.id}
-              project={proj}
-              onSelectCaseStudy={setSelectedCaseStudy}
-            />
-          ))}
-        </div>
-
-        <div className="text-center pt-8">
-          <Link to="/projects" className="btn-outline text-xs sm:text-sm py-3 px-8 inline-flex items-center gap-2 font-semibold">
-            View All Projects & Code <FaArrowRight size={12} />
-          </Link>
-        </div>
-      </section>
-
-      <div className="section-divider max-w-6xl mx-auto" />
-
-      {/* 6. DEVELOPMENT PROCESS SECTION */}
+      {/* 7. INTERACTIVE DEVELOPMENT PROCESS */}
       <DevelopmentProcess />
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 7. WHY WORK WITH ME */}
+      {/* 8. ENGINEERING STANDARDS BENTO */}
       <WhyWorkWithMe />
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 8. TECHNICAL STACK OVERVIEW */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      {/* 9. TECHNICAL STACK BENTO */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
         <SectionHeader
           tag="Technical Stack"
-          title="Skills & Technologies"
-          subtitle="Categorized technical stack applied across production web applications and software solutions."
+          title="Core Stack & Infrastructure"
+          subtitle="Battle-tested frameworks, backend runtimes, databases, and AI tooling used across shipped applications."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillCategories.map((cat, idx) => (
-            <motion.div
+            <Motion.div
               key={cat.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08, duration: 0.5 }}
-              whileHover={{ y: -5 }}
-              className="card p-6 sm:p-8 flex flex-col justify-between space-y-4 group border border-white/8 hover:border-primary/40 bg-slate-900/60 backdrop-blur-xl"
+              transition={{ delay: idx * 0.07, duration: 0.45 }}
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-white/8 pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-2xl">{cat.icon}</span>
-                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-primary transition-colors">
+              <SpotlightCard className="p-6 sm:p-7 h-full space-y-4 group rounded-3xl">
+                <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center">
+                      {skillIconMap[cat.id] || cat.icon}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-primary transition-colors tracking-tight">
                       {cat.title}
                     </h3>
                   </div>
-                  <span className="text-[10px] font-mono font-bold bg-primary/10 text-primary px-2.5 py-1 rounded-md border border-primary/20">
-                    {cat.skills.length} Items
+                  <span className="text-[10px] font-mono font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-md border border-primary/20">
+                    {cat.skills.length} Tools
                   </span>
                 </div>
-                <p className="text-xs text-slate-400">{cat.description}</p>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{cat.description}</p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {cat.skills.map((skill) => (
                     <span
                       key={skill.name}
-                      className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/8 text-slate-200 flex items-center gap-2"
+                      className="text-xs font-medium px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-slate-200 flex items-center gap-2"
                     >
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: skill.color }} />
+                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: skill.color }} />
                       {skill.name}
                     </span>
                   ))}
                 </div>
-              </div>
-            </motion.div>
+              </SpotlightCard>
+            </Motion.div>
           ))}
         </div>
       </section>
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 9. ACHIEVEMENTS & MILESTONES */}
+      {/* 10. ENGAGEMENT MODELS & FAQ */}
+      <EngagementFAQ />
+
+      <div className="section-divider max-w-6xl mx-auto" />
+
+      {/* 11. ACHIEVEMENTS & MILESTONES */}
       <Achievements />
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 10. GITHUB INTEGRATION */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-18">
+      {/* 12. GITHUB INTEGRATION */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <SectionHeader
+          tag="Open Source"
           title="GitHub Activity & Repositories"
-          subtitle="Live commit activity, repository metrics, and open source code repositories"
-          className="mb-8"
+          subtitle="Live repository metrics, commit history, and open-source engineering artifacts."
+          className="mb-10"
         />
         <GitHubOverview />
       </section>
 
       <div className="section-divider max-w-6xl mx-auto" />
 
-      {/* 11. CERTIFICATIONS */}
+      {/* 13. CERTIFICATIONS */}
       <Certifications />
 
-      {/* 12. FINAL CTA BANNER */}
+      {/* 14. FINAL CTA BANNER */}
       <FreeConsultationBanner />
 
-      {/* 13. CONTACT FORM SECTION WITH BUDGET FILTER */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+      {/* 15. CONTACT FORM SECTION */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
         <ContactForm />
       </section>
 
       {/* CASE STUDY MODAL */}
       {selectedCaseStudy && (
-        <ProjectCaseStudyModal
-          project={selectedCaseStudy}
-          onClose={() => setSelectedCaseStudy(null)}
-        />
+        <Suspense fallback={null}>
+          <ProjectCaseStudyModal
+            project={selectedCaseStudy}
+            onClose={() => setSelectedCaseStudy(null)}
+          />
+        </Suspense>
       )}
     </PageShell>
   );
